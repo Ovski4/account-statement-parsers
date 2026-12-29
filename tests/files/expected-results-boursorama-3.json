@@ -1,0 +1,44 @@
+[
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "01/07/2021",
+        "label": "VIR Loyer Odilon MARCHEBOIS - SCI DES LUCIOLES - Réf : FICTIF0000000000000000001",
+        "value": -1017.3
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "02/07/2021",
+        "label": "PRLV SEPA HYDRO VALLEE 2021-07 - ZZ00TEST000001 - RUM: 9-TEST0000000002",
+        "value": -47.35
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "05/07/2021",
+        "label": "CARTE 03/07/21 99 LIBRAIRIE D'ARVOR CB*0000",
+        "value": -18.64
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "08/07/2021",
+        "label": "VIR SEPA Philibert Tanguy - Déjeuner à la crêperie, fête de juin - Réf : FICTIF0000000000000000003",
+        "value": 84.55
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "12/07/2021",
+        "label": "VIR SEPA ATELIER TESSONNIERE - SALAIRE FICTIF",
+        "value": 1311.25
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "19/07/2021",
+        "label": "CARTE 17/07/21 99 BOULANGERIE HUBLOT CB*0000",
+        "value": -6.45
+    },
+    {
+        "account": "12345 67890 00098765432 21",
+        "date": "27/07/2021",
+        "label": "RETRAIT DAB 26/07/21 VILLEFICTIVE 99 CB*0000 - 99",
+        "value": -130.0
+    }
+]
