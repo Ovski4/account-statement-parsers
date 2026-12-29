@@ -128,6 +128,22 @@ Fortuneo is the most defensive of the parsers and worth reading before writing a
   column drifting a few points fails loudly instead of silently flipping a sign. Missing IBAN or
   missing balance rows raise too.
 
+Boursorama changed its statement layout between 2020 and 2021, and one parser reads both:
+
+- `BoursoramaStatementParser.LAYOUTS` holds one plain dict per layout: its column windows, where its
+  `SOLDE AU :` cell starts (`balanceLabelX0`) and whether pdfminer garbles its text
+  (`hasGarbledText`, see `repairText`). `parse()` picks the layout from the position of that cell and
+  raises if it is missing or matches none. Before that, the 2020 windows are only a default, for
+  tests that classify a line without calling `parse()`.
+- **To support another layout**, dump `PdfParser().parse(f)` for a real statement, measure the extent
+  of each column and add an entry to `LAYOUTS`, plus an anonymised fixture. A wrong window can turn
+  an expense into income: the 2021 debits fall inside the 2020 credit window.
+- pdfminer splits the 2021 labels in several cells, `mergeLabelWords` puts them back together on
+  every line but the account one, so a transaction line always has 4 cells and a label continuation
+  line a single one.
+- `validateAgainstStatementBalance` raises unless `SOLDE AU` plus the transactions equals
+  `Nouveau solde`, on every layout. How an overdraft is printed is unknown: no sample has one.
+
 **CSV parsers** (NBC). `NBCCsvParser` is an actual base class: it reads the `;`-delimited file,
 infers the file type from the header row (`guessFileTypeFromHeader`), raises if that type does not
 match the subclass's `getFileType()`, and delegates each row to the subclass's `extractDataFromRow`.
